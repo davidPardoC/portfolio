@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { consultingPath } from '../data/consulting';
+import { casePages, casePath, consultingPath } from '../data/consulting';
 
 // Add new public pages here.
-const paths = ['/', consultingPath];
+const paths = ['/', consultingPath, ...casePages.map(({ page }) => casePath(page.slug))];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paths.map((path) => `  <url><loc>${new URL(path, site)}</loc></url>`).join('\n');

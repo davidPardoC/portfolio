@@ -44,6 +44,14 @@ interface Case {
   headline: string;
   description: string;
   result?: string;
+  /** Set when the case has its own page at /casos/<slug>/. */
+  page?: {
+    slug: string;
+    title: string;
+    metaDescription: string;
+    intro: string;
+    sections: { heading: string; paragraphs: string[]; points?: string[] }[];
+  };
 }
 
 export const cases: Case[] = [
@@ -53,6 +61,40 @@ export const cases: Case[] = [
     headline: 'Administrar un condominio sin planillas',
     description:
       'Software para administrar condominios en Ecuador. Reúne en un solo lugar los cobros por WhatsApp, la facturación electrónica con el SRI y los reportes que el consejo del edificio necesita revisar.',
+    page: {
+      slug: 'propi',
+      title: 'Cómo digitalizar la administración de un condominio en Ecuador',
+      metaDescription:
+        'Caso Propi: cómo pasar de planillas y comprobantes sueltos a cobros por WhatsApp, facturación electrónica con el SRI y reportes claros para el consejo.',
+      intro:
+        'Propi es un software ecuatoriano para administrar condominios y edificios. Centraliza los cobros, la facturación electrónica con el SRI y los reportes, para que la administración trabaje más rápido y el consejo vea las cuentas con claridad.',
+      sections: [
+        {
+          heading: 'El problema: planillas, chats y comprobantes sueltos',
+          paragraphs: [
+            'Administrar un edificio suele repartirse entre hojas de cálculo, conversaciones de WhatsApp y comprobantes de pago que alguien tiene que perseguir. Cada cierre de mes exige reunir todo a mano, y el consejo depende de ese trabajo para saber cómo están las cuentas.',
+          ],
+        },
+        {
+          heading: 'La solución: un solo lugar para cobrar, facturar y rendir cuentas',
+          paragraphs: ['Propi conecta las tareas que antes estaban separadas:'],
+          points: [
+            'Los residentes reportan sus pagos por WhatsApp y la administración los concilia.',
+            'La facturación electrónica con el SRI se genera con el IVA que corresponde a cada unidad, residencial o comercial.',
+            'El consejo revisa la recaudación, la mora, los ingresos y los egresos sin pedir informes.',
+            'Los residentes consultan su saldo, sus facturas y sus documentos desde el teléfono.',
+            'El dinero llega directo a la cuenta del edificio, sin pasar por Propi.',
+          ],
+        },
+        {
+          heading: 'Qué puede aprender tu negocio de este caso',
+          paragraphs: [
+            'El mismo patrón aparece en muchos negocios: el cliente paga por un canal, alguien lo anota en otro y la factura sale de un tercero. Digitalizar no significa cambiar todo de golpe. Significa conectar esos pasos y empezar por el que más tiempo consume.',
+            'También importa respetar las costumbres de la gente. Si tus clientes ya escriben por WhatsApp, conviene que el sistema trabaje ahí en lugar de obligarlos a instalar algo nuevo.',
+          ],
+        },
+      ],
+    },
   },
   {
     name: 'UPoints',
@@ -71,6 +113,10 @@ export const cases: Case[] = [
     result: '9 veces más productividad en desarrollo',
   },
 ];
+
+export const casePath = (slug: string) => `/casos/${slug}/`;
+
+export const casePages = cases.flatMap((item) => (item.page ? [{ item, page: item.page }] : []));
 
 export const steps = [
   {
