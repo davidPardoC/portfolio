@@ -1,11 +1,14 @@
 ---
-const navItems = [
+const defaultItems = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#stack" },
   { label: "Projects", href: "#projects" },
+  { label: "Consulting", href: "/consultoria/" },
   { label: "Contact", href: "#contact" },
 ];
+
+const { items: navItems = defaultItems } = Astro.props;
 ---
 
 <header class="site-header">

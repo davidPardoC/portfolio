@@ -1,3 +1,10 @@
+---
+const {
+  meta = "Senior Software Engineer & Tech Lead — Cuenca, Ecuador",
+  rights = "All rights reserved.",
+} = Astro.props;
+---
+
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
@@ -6,7 +13,7 @@
         <span class="footer-name">David Pardo</span>
       </div>
       <p class="footer-meta">
-        Senior Software Engineer & Tech Lead — Cuenca, Ecuador
+        {meta}
       </p>
       <div class="footer-links">
         <a href="mailto:pardodavid10@gmail.com" class="footer-link">Email</a>
@@ -15,7 +22,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-copyright">© {new Date().getFullYear()} David Pardo. All rights reserved.</span>
+      <span class="footer-copyright">© {new Date().getFullYear()} David Pardo. {rights}</span>
     </div>
   </div>
 </footer>

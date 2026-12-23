@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { companies, companyPeriod } from '../data/experience';
+import { cases, consultingPath, services } from '../data/consulting';
 import { stackCategories } from '../data/stack';
 
 // Built from the same data as the page, so the two cannot drift apart.
@@ -15,6 +16,14 @@ const experience = companies
 
 const stack = stackCategories
   .map((category) => `- **${category.title}**: ${category.items.map((item) => item.name).join(', ')}`)
+  .join('\n');
+
+const consulting = services
+  .map((service) => `- **${service.title}** (${service.audience}): ${service.description}`)
+  .join('\n');
+
+const caseStudies = cases
+  .map((item) => `- [${item.name}](${item.url}): ${item.description}`)
   .join('\n');
 
 const current = companies[0];
@@ -39,6 +48,16 @@ ${experience}
 ## Technical skills
 
 ${stack}
+
+## Consulting (in Spanish)
+
+David helps business owners digitize their processes, integrate AI and scale products. Details: https://www.davidpardo.dev${consultingPath}
+
+${consulting}
+
+### Casos
+
+${caseStudies}
 
 ## Links
 
