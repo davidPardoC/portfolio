@@ -14,6 +14,11 @@ export const contactAction = whatsappNumber
       href: `mailto:${contactEmail}?subject=${encodeURIComponent('Digitalizar mi negocio')}&body=${encodeURIComponent(message)}`,
     };
 
+export const bookingAction = {
+  label: 'Agenda una llamada',
+  href: 'https://calendly.com/pardodavid10/30min',
+};
+
 export const services = [
   {
     title: 'Pedidos, cobros y facturación',

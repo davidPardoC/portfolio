@@ -1,0 +1,48 @@
+---
+import { bookingAction, contactAction } from '../data/consulting';
+---
+
+<div class="contact-actions">
+  <a class="primary" href={contactAction.href}>{contactAction.label}</a>
+  <a class="secondary" href={bookingAction.href} target="_blank" rel="noopener noreferrer">{bookingAction.label}</a>
+  <slot />
+</div>
+
+<style>
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+  }
+
+  .primary, .secondary {
+    padding: 13px 28px;
+    border: 1px solid var(--accent-copper);
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+
+  .primary {
+    background: var(--accent-copper);
+    color: var(--bg-primary);
+  }
+
+  .primary:hover {
+    background: #c9965e;
+  }
+
+  .secondary {
+    color: var(--accent-copper);
+  }
+
+  .secondary:hover {
+    background: var(--accent-copper-dim);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-ice);
+    outline-offset: 4px;
+  }
+</style>

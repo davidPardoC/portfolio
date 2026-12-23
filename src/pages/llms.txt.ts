@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { companies, companyPeriod } from '../data/experience';
-import { cases, casePath, consultingPath, services } from '../data/consulting';
+import { bookingAction, cases, casePath, consultingPath, services } from '../data/consulting';
 import { stackCategories } from '../data/stack';
 
 // Built from the same data as the page, so the two cannot drift apart.
@@ -64,6 +64,7 @@ ${caseStudies}
 - [Portfolio](https://www.davidpardo.dev/): Experience, stack and projects
 - [LinkedIn](https://www.linkedin.com/in/david-pardo-996999153/): Professional profile
 - [GitHub](https://github.com/davidPardoC): Source code
+- [Agendar una llamada de 30 minutos](${bookingAction.href}): Consultoría
 - [Email](mailto:pardodavid10@gmail.com): Contact
 `;
 
