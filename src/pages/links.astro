@@ -10,6 +10,8 @@ const work = [
 ];
 
 const profiles = [
+  { label: 'Instagram', href: 'https://www.instagram.com/davidcodes1' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@david_ernesto99' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/david-pardo-996999153/' },
   { label: 'GitHub', href: 'https://github.com/davidPardoC' },
   { label: 'Correo', href: `mailto:${contactEmail}` },
@@ -23,6 +25,7 @@ const profiles = [
 >
   <main>
     <header>
+      <img src="/david-pardo.jpg" alt="David Pardo, sonriente, con lentes y camiseta gris" width="120" height="120" />
       <h1>David Pardo</h1>
       <p>Ayudo a negocios a digitalizar sus procesos con software e inteligencia artificial.</p>
     </header>
@@ -60,6 +63,11 @@ const profiles = [
     flex-direction: column;
     justify-content: center;
     gap: 32px;
+  }
+
+  img {
+    border-radius: 50%;
+    margin-bottom: 20px;
   }
 
   h1 {
@@ -120,8 +128,10 @@ const profiles = [
 
   .profiles {
     display: flex;
-    gap: 8px 28px;
+    gap: 4px 12px;
     flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 0.9375rem;
   }
 
   .profiles a {
