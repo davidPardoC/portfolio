@@ -1,12 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { bookingAction, casePages, casePath, consultingPath, contactEmail } from '../data/consulting';
-
-const work = [
-  { title: 'Consultoría para negocios', detail: 'Procesos, IA y Fractional CTO', href: consultingPath },
-  ...casePages.map(({ item, page }) => ({ title: item.name, detail: item.headline, href: casePath(page.slug) })),
-  { title: 'Mi trayectoria', detail: 'CookUnity, Rappi y más (en inglés)', href: '/' },
-];
+import { bookingAction, consultingPath, contactEmail } from '../data/consulting';
 
 // Brand icons from Simple Icons (CC0).
 const profiles = [
@@ -52,18 +46,10 @@ const profiles = [
 
     <a class="booking" href={bookingAction.href} target="_blank" rel="noopener noreferrer">{bookingAction.label}</a>
 
-    <nav aria-label="Trabajo">
-      <ul class="work">
-        {work.map((link) => (
-          <li>
-            <a href={link.href}>
-              <span class="title">{link.title}</span>
-              <span class="detail">{link.detail}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <a class="consulting" href={consultingPath}>
+      <span class="title">Consultoría para negocios</span>
+      <span class="detail">Procesos, IA y Fractional CTO</span>
+    </a>
 
     <nav aria-label="Redes y contacto">
       <ul class="profiles">
@@ -129,15 +115,8 @@ const profiles = [
     background: #c9965e;
   }
 
-  .work li {
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .work li:last-child {
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .work a {
+  .consulting {
+    border-block: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -151,7 +130,7 @@ const profiles = [
     transition: color 0.2s ease;
   }
 
-  .work a:hover .title {
+  .consulting:hover .title {
     color: var(--accent-copper);
   }
 
