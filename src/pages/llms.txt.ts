@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { companies, companyPeriod } from '../data/experience';
-import { cases, consultingPath, services } from '../data/consulting';
+import { cases, casePath, consultingPath, services } from '../data/consulting';
 import { stackCategories } from '../data/stack';
 
 // Built from the same data as the page, so the two cannot drift apart.
@@ -23,7 +23,7 @@ const consulting = services
   .join('\n');
 
 const caseStudies = cases
-  .map((item) => `- [${item.name}](${item.url}): ${item.description}`)
+  .map((item) => `- [${item.name}](${item.url}): ${item.description}${item.page ? ` Caso completo: https://www.davidpardo.dev${casePath(item.page.slug)}` : ''}`)
   .join('\n');
 
 const current = companies[0];
