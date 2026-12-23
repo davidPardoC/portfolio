@@ -27,6 +27,7 @@ export const personJsonLd = (site: URL) => ({
     '@id': `${site.href}#person`,
     name: 'David Pardo',
     url: site.href,
+    image: new URL('/david-pardo.jpg', site).href,
     jobTitle: companies[0].roles[0].title,
     description:
       'Senior Software Engineer and Tech Lead. Building scalable systems and leading technical teams.',
@@ -42,6 +43,8 @@ export const personJsonLd = (site: URL) => ({
     sameAs: [
       'https://www.linkedin.com/in/david-pardo-996999153/',
       'https://github.com/davidPardoC',
+      'https://www.instagram.com/davidcodes1',
+      'https://www.tiktok.com/@david_ernesto99',
     ],
     knowsLanguage: ['es', 'en'],
     knowsAbout: stackCategories.flatMap((category) => category.items.map((item) => item.name)),
