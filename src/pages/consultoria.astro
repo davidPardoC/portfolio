@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { casePath, cases, consultingJsonLd, contactAction, contactEmail, faqs, services, steps, whatsappNumber } from '../data/consulting';
+import ContactActions from '../components/ContactActions.astro';
+import { casePath, cases, consultingJsonLd, contactEmail, faqs, services, steps, whatsappNumber } from '../data/consulting';
 
 const navItems = [
   { label: 'Servicios', href: '#servicios' },
@@ -28,10 +29,9 @@ const navItems = [
         <p class="lead">
           Soy David Pardo. Ayudo a dueños de negocios a dejar atrás las hojas de cálculo sueltas, los mensajes perdidos y las tareas repetidas, con software e inteligencia artificial que su equipo sí usa.
         </p>
-        <div class="actions">
-          <a class="button" href={contactAction.href}>{contactAction.label}</a>
+        <ContactActions>
           <a class="text-link" href="#casos">Ver casos reales</a>
-        </div>
+        </ContactActions>
         <p class="proof">
           Hoy soy ingeniero de software senior en <strong>CookUnity</strong>. Antes pasé casi cinco años en <strong>Rappi</strong>, donde llegué a liderar un equipo técnico.
         </p>
@@ -109,7 +109,7 @@ const navItems = [
       <div class="container">
         <h2>¿Qué proceso te quita más tiempo?</h2>
         <p class="lead">Cuéntamelo en un par de líneas y te digo si puedo ayudarte.</p>
-        <a class="button" href={contactAction.href}>{contactAction.label}</a>
+        <ContactActions />
         {whatsappNumber && (
           <p class="email">¿Prefieres correo? <a class="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
         )}
@@ -174,27 +174,6 @@ const navItems = [
     font-size: 1.1875rem;
     max-width: 62ch;
     margin: 24px 0 32px;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 28px;
-  }
-
-  .button {
-    display: inline-block;
-    padding: 14px 28px;
-    border-radius: 4px;
-    background: var(--accent-copper);
-    color: var(--bg-primary);
-    font-weight: 600;
-    transition: background 0.2s ease;
-  }
-
-  .button:hover {
-    background: #c9965e;
   }
 
   .text-link {

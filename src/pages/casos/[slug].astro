@@ -2,7 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { casePages, casePath, consultingPath, contactAction } from '../../data/consulting';
+import ContactActions from '../../components/ContactActions.astro';
+import { casePages, casePath, consultingPath } from '../../data/consulting';
 
 export const getStaticPaths = () =>
   casePages.map((entry) => ({ params: { slug: entry.page.slug }, props: entry }));
@@ -63,7 +64,7 @@ const navItems = [
       <aside>
         <h2>¿Tu negocio tiene un problema parecido?</h2>
         <p>Cuéntame qué proceso haces a mano y te digo si puedo ayudarte.</p>
-        <a class="button" href={contactAction.href}>{contactAction.label}</a>
+        <ContactActions />
       </aside>
     </article>
   </main>
@@ -132,7 +133,7 @@ const navItems = [
     margin-top: 24px;
   }
 
-  article a:not(.button) {
+  article > nav a, article > p a {
     color: var(--accent-copper);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -146,18 +147,8 @@ const navItems = [
     border-radius: 4px;
   }
 
-  .button {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 14px 28px;
-    border-radius: 4px;
-    background: var(--accent-copper);
-    color: var(--bg-primary);
-    font-weight: 600;
-  }
-
-  .button:hover {
-    background: #c9965e;
+  aside p {
+    margin-bottom: 24px;
   }
 
   a:focus-visible {
