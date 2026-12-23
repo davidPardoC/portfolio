@@ -16,11 +16,11 @@ export const contactAction = whatsappNumber
 
 export const services = [
   {
-    title: 'Pedidos y delivery',
-    audience: 'Restaurantes, comercios y negocios de comida',
+    title: 'Pedidos, cobros y facturación',
+    audience: 'Restaurantes, delivery, comercios y negocios de servicios',
     description:
-      'Ordeno el recorrido de tus pedidos, desde que el cliente compra hasta que cobras, y conecto las herramientas que hoy usas por separado.',
-    examples: ['Pedidos en un solo lugar', 'Pagos en línea', 'Fidelización de clientes'],
+      'Ordeno el recorrido completo, desde que el cliente compra hasta que cobras y facturas, y conecto las herramientas que hoy usas por separado.',
+    examples: ['Pagos en línea', 'Cobros por WhatsApp', 'Facturación electrónica SRI', 'Fidelización de clientes'],
   },
   {
     title: 'Inteligencia artificial en tus procesos',
@@ -38,13 +38,28 @@ export const services = [
   },
 ];
 
-export const cases = [
+interface Case {
+  name: string;
+  url: string;
+  headline: string;
+  description: string;
+  result?: string;
+}
+
+export const cases: Case[] = [
+  {
+    name: 'Propi',
+    url: 'https://propi.suitsoftware.com',
+    headline: 'Administrar un condominio sin planillas',
+    description:
+      'Software para administrar condominios en Ecuador. Reúne en un solo lugar los cobros por WhatsApp, la facturación electrónica con el SRI y los reportes que el consejo del edificio necesita revisar.',
+  },
   {
     name: 'UPoints',
     url: 'https://upoints.ec',
-    headline: 'Programas de fidelización sin tarjetas de cartón',
+    headline: 'Clientes que vuelven, sin tarjetas de cartón',
     description:
-      'Cofundé UPoints, una plataforma para digitalizar programas de fidelización. Lideré la estrategia técnica y el desarrollo, desde la arquitectura hasta la salida al mercado.',
+      'Cofundé esta plataforma de fidelización para negocios en Ecuador. Los clientes acumulan puntos con un código QR y guardan su tarjeta en el celular, y la IA ayuda a recuperar por WhatsApp a quienes dejaron de comprar.',
     result: '40% más rendimiento en la plataforma',
   },
   {
@@ -52,7 +67,7 @@ export const cases = [
     url: 'https://wellnetapp.com',
     headline: 'Un bot interno que quita trabajo al equipo',
     description:
-      'Escalé las operaciones de desarrollo, implementé la pasarela de pago y creé un bot interno que crea tareas, prepara resúmenes e incluso propone cambios de código para que el equipo los revise.',
+      'En esta membresía de bienestar con aliados en todo Ecuador implementé la pasarela de pago y escalé las operaciones de desarrollo. También creé un bot interno que crea tareas, prepara resúmenes y propone cambios de código.',
     result: '9 veces más productividad en desarrollo',
   },
 ];
