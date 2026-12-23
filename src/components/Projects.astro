@@ -1,22 +1,9 @@
 ---
 const projects = [
   {
-    title: "UPoints",
-    role: "Co-founder & CTO",
-    period: "2025 — Present",
-    description:
-      "A SaaS platform for digitizing loyalty programs. Designed a modular architecture with NestJS and PostgreSQL. Built a responsive frontend with Next.js and SSR for SEO. Optimized API performance by 40% using Redis for caching under high concurrency.",
-    stats: [
-      { label: "API perf boost", value: "+40%" },
-      { label: "Stack", value: "NestJS + Next.js" },
-    ],
-    tags: ["NestJS", "React", "Next.js", "PostgreSQL", "Redis", "SSR"],
-    link: "#",
-  },
-  {
     title: "Rappi Compensations",
     role: "Tech Lead",
-    period: "2021 — Present",
+    period: "2023 — 2026",
     description:
       "Internal compensation systems for the Rappi 'Super App' ecosystem. Architected and maintained critical financial tools that streamline operations and reduce manual workload. Built with Kotlin, Go, and Node.js. Integrated Kafka for real-time event processing. Optimized PostgreSQL for high-volume data. Implemented micro-frontends to decouple teams.",
     stats: [
@@ -34,7 +21,7 @@ const projects = [
     <div class="section-header reveal">
       <span class="section-eyebrow">projects</span>
       <h2 class="section-title">Systems I've shipped</h2>
-      <p class="section-subtitle">Not every project is public, but these two define the kind of work I do: architecting platforms that scale and leading teams to deliver.</p>
+      <p class="section-subtitle">Not every project is public, but this one defines the kind of work I do: architecting platforms that scale and leading teams to deliver.</p>
     </div>
 
     <div class="projects-grid">
@@ -111,6 +98,10 @@ const projects = [
     display: grid;
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .project-card:only-child {
+    grid-column: 1 / -1;
   }
 
   .project-card {

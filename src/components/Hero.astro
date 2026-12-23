@@ -24,9 +24,9 @@ const socialLinks = [
       </p>
 
       <p class="hero-bio">
-        Building scalable systems at <span class="highlight">Rappi</span>. Co-founding <span class="highlight">UPoints</span>. 
+        Building scalable systems at <span class="highlight">CookUnity</span>. 
         I architect backend infrastructure, lead technical teams, and ship products that scale. 
-        5+ years of turning complex problems into clean systems.
+        6+ years of turning complex problems into clean systems.
       </p>
 
       <div class="hero-actions">
@@ -52,15 +52,11 @@ const socialLinks = [
       </div>
       <div class="meta-card">
         <span class="meta-label">Experience</span>
-        <span class="meta-value">5+ years</span>
+        <span class="meta-value">6+ years</span>
       </div>
       <div class="meta-card">
         <span class="meta-label">Current</span>
-        <span class="meta-value">Tech Lead @ Rappi</span>
-      </div>
-      <div class="meta-card">
-        <span class="meta-label">Also</span>
-        <span class="meta-value">CTO @ UPoints</span>
+        <span class="meta-value">Senior SWE @ CookUnity</span>
       </div>
     </div>
   </div>
@@ -284,6 +280,10 @@ const socialLinks = [
     flex-direction: column;
     gap: 6px;
     transition: border-color 0.2s ease;
+  }
+
+  .meta-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .meta-card:hover {

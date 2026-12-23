@@ -1,37 +1,46 @@
 ---
 const experiences = [
   {
-    period: "2025 — Present",
-    role: "Co-founder & CTO",
-    company: "UPoints",
-    location: "Cuenca, Ecuador (Remote)",
+    period: "Aug 2026 — Present",
+    role: "Senior Software Engineer",
+    company: "CookUnity",
     type: "full-time",
     description:
-      "Leading the technical strategy and development of a SaaS platform for digitizing loyalty programs. Designed a modular platform using NestJS and PostgreSQL, aligned with business goals for market launch. Optimized API performance by 40% using Redis for caching and session management under high concurrency. Built a responsive frontend with React and Next.js, implementing Server-Side Rendering (SSR) for SEO and speed.",
-    tags: ["NestJS", "React", "Next.js", "PostgreSQL", "Redis", "SSR"],
+      "Building backend and platform capabilities that make CookUnity's meal discovery and subscription experiences more personalized and reliable. My work spans menu ranking and recommendations, customer preferences and consent, and the services and internal tools behind these experiences. Also helped improve production reliability and performance as these systems scale.",
+    tags: ["Backend", "Platform", "Personalization", "Recommendations", "Reliability"],
   },
   {
-    period: "2021 — Present",
-    role: "Software Engineer / Tech Lead",
+    period: "Nov 2023 — Aug 2026",
+    role: "Tech Lead — Compensations Team",
     company: "Rappi",
     location: "Remote",
     type: "full-time",
     description:
-      "Rapidly promoted through three roles due to technical excellence and impact on the 'Super App' ecosystem. Currently Tech Lead on the Compensations Team, leading technical decisions and mentoring developers. Architect and maintain critical internal tools, streamlining financial operations. Previously built robust backend services with Kotlin, Go, and Node.js, integrating Kafka for real-time event processing. Optimized PostgreSQL queries for high-volume support data. Developed high-performance web apps with React and Node.js, implementing micro-frontends and improving Core Web Vitals through server-side caching and service workers.",
-    tags: ["Kotlin", "Go", "Node.js", "Kafka", "PostgreSQL", "React", "Micro-frontends"],
+      "Led technical decisions and mentored developers on the Compensations Team. Architected and maintained critical internal tools, streamlining financial operations and reducing manual workload.",
+    tags: ["Technical Leadership", "Architecture", "Mentoring", "Internal Tools"],
   },
   {
-    period: "2020 — 2021",
-    role: "Lead Software Developer",
-    company: "Exmerdev",
+    period: "Oct 2021 — Nov 2023",
+    role: "Senior Software Engineer — Web Team",
+    company: "Rappi",
+    location: "Remote",
+    type: "full-time",
+    description:
+      "Built a server-side rendered web app with Next.js and Node.js, full-stack apps with React and Node.js, and backend services with Node.js, Go, Kotlin, PostgreSQL and Kafka. Implemented a PWA in a micro-frontend architecture for the entire Rappi web app, and improved web performance through server-side and service worker caching.",
+    tags: ["Next.js", "React", "Node.js", "Go", "Kotlin", "PostgreSQL", "Kafka", "Micro-frontends", "PWA"],
+  },
+  {
+    period: "Sep 2020 — Oct 2021",
+    role: "Lead Full Stack Developer",
+    company: "Pentview",
     location: "Ecuador",
     type: "full-time",
     description:
-      "Led the full-stack development of internal tools and client projects, overseeing technical delivery. Developed a real-time platform using WebSockets for instant user communication. Implemented high-conversion landing pages using Gatsby (SSG) and React.js. Collaborated on full-stack web applications, ensuring responsive design and functionality.",
-    tags: ["React", "Gatsby", "WebSockets", "Node.js", "Full-stack"],
+      "Joined as a Software Developer and became Lead Full Stack Developer in March 2021, working on a white-label CRM system. Developed a real-time platform using WebSockets, implemented landing pages with React and SSG frameworks like Gatsby, and built full-stack internal tools for the company.",
+    tags: ["React", "Gatsby", "WebSockets", "Full-stack"],
   },
   {
-    period: "2020 — 2021",
+    period: "Apr 2020 — Jul 2021",
     role: "Software Developer",
     company: "Freelance",
     location: "Loja, Ecuador",
@@ -39,6 +48,16 @@ const experiences = [
     description:
       "Built full-stack web applications using the MERN stack (MongoDB, Express, React, Node.js) and PostgreSQL. Deployed serverless architectures on Firebase and containerized applications with Docker.",
     tags: ["MERN", "PostgreSQL", "Firebase", "Docker", "Node.js"],
+  },
+  {
+    period: "Apr 2019 — Sep 2020",
+    role: "Lead Intern Web Developer",
+    company: "Universidad Técnica Particular de Loja",
+    location: "Loja, Ecuador",
+    type: "internship",
+    description:
+      "Started as an Intern Web Developer and became Lead Intern Web Developer in February 2020.",
+    tags: ["Web Development"],
   },
 ];
 ---
@@ -66,7 +85,7 @@ const experiences = [
                 <span class="card-type">{exp.type}</span>
               </div>
               <h3 class="card-role">{exp.role}</h3>
-              <p class="card-company">{exp.company} <span class="card-location">— {exp.location}</span></p>
+              <p class="card-company">{exp.company} {exp.location && <span class="card-location">— {exp.location}</span>}</p>
             </div>
 
             <p class="card-description">{exp.description}</p>
