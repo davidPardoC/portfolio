@@ -1,0 +1,77 @@
+---
+import { companies, companyPeriod } from '../data/experience';
+
+const employers = companies.filter((company) => company.employer);
+---
+
+<section class="companies" aria-labelledby="companies-title">
+  <div class="container">
+    <h2 id="companies-title" class="companies-title">Companies I've worked with</h2>
+    <ul class="companies-grid">
+      {employers.map((company) => (
+        <li class="company">
+          <span class="company-name">{company.shortName ?? company.name}</span>
+          <span class="company-role">{company.roles[0].title.split(' — ')[0]}</span>
+          <span class="company-period">{companyPeriod(company)}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .companies {
+    padding: 56px 0;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .companies-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  .companies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .company {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .company-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+  }
+
+  .company-role {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .company-period {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-copper);
+  }
+
+  @media (min-width: 900px) {
+    .companies-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
