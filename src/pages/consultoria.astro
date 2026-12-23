@@ -23,7 +23,12 @@ const navItems = [
   <Header items={navItems} />
   <main>
     <section class="intro">
-      <div class="container">
+      <div class="container intro-grid">
+        <picture>
+          <source media="(min-width: 900px)" srcset="/david-pardo-retrato.jpg" width="800" height="1000" />
+          <img src="/david-pardo.jpg" alt="David Pardo, sonriente, con lentes y camiseta gris" width="480" height="480" fetchpriority="high" />
+        </picture>
+        <div>
         <p class="topic">Digitalización de procesos e inteligencia artificial para negocios en Ecuador</p>
         <h1>Tu negocio puede crecer sin sumar más trabajo manual</h1>
         <p class="lead">
@@ -35,6 +40,7 @@ const navItems = [
         <p class="proof">
           Hoy soy ingeniero de software senior en <strong>CookUnity</strong>. Antes pasé casi cinco años en <strong>Rappi</strong>, donde llegué a liderar un equipo técnico.
         </p>
+      </div>
       </div>
     </section>
 
@@ -161,12 +167,19 @@ const navItems = [
   }
 
   .intro {
-    padding: 168px 0 96px;
+    padding: 104px 0 80px;
   }
 
   .topic {
     color: var(--accent-copper);
     font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .intro img {
+    width: 88px;
+    height: auto;
+    border-radius: 50%;
     margin-bottom: 20px;
   }
 
@@ -304,6 +317,29 @@ const navItems = [
 
   .closing h2 {
     margin-bottom: 0;
+  }
+
+  @media (min-width: 900px) {
+    .intro {
+      padding: 168px 0 96px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .intro picture {
+      order: 1;
+    }
+
+    .intro img {
+      width: 100%;
+      border-radius: 4px;
+      margin: 0;
+    }
   }
 
   @media (min-width: 800px) {

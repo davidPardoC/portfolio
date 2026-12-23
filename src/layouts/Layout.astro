@@ -10,7 +10,7 @@ const {
   noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(lang === 'es' ? '/og-es.png' : '/og-en.png', Astro.site);
+const image = new URL(lang === 'es' ? '/og-es.jpg' : '/og-en.png', Astro.site);
 const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 
