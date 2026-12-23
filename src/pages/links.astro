@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactActions from '../components/ContactActions.astro';
+import { casePages, casePath, consultingPath, contactEmail } from '../data/consulting';
+
+const work = [
+  { title: 'Consultoría para negocios', detail: 'Procesos, IA y Fractional CTO', href: consultingPath },
+  ...casePages.map(({ item, page }) => ({ title: item.name, detail: item.headline, href: casePath(page.slug) })),
+  { title: 'Mi trayectoria', detail: 'CookUnity, Rappi y más (en inglés)', href: '/' },
+];
+
+const profiles = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/david-pardo-996999153/' },
+  { label: 'GitHub', href: 'https://github.com/davidPardoC' },
+  { label: 'Correo', href: `mailto:${contactEmail}` },
+];
+---
+
+<Layout
+  lang="es"
+  title="David Pardo | Enlaces"
+  description="Escríbeme, agenda una llamada o conoce cómo ayudo a negocios a digitalizar sus procesos con software e inteligencia artificial."
+>
+  <main>
+    <header>
+      <h1>David Pardo</h1>
+      <p>Ayudo a negocios a digitalizar sus procesos con software e inteligencia artificial.</p>
+    </header>
+
+    <div class="contact"><ContactActions /></div>
+
+    <nav aria-label="Trabajo">
+      <ul class="work">
+        {work.map((link) => (
+          <li>
+            <a href={link.href}>
+              <span class="title">{link.title}</span>
+              <span class="detail">{link.detail}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Perfiles">
+      <ul class="profiles">
+        {profiles.map((link) => <li><a href={link.href} rel="me noopener">{link.label}</a></li>)}
+      </ul>
+    </nav>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 480px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 56px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  header p {
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    margin-top: 12px;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  .contact :global(.contact-actions) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .work li {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .work li:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .work a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 0;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  .work a:hover .title {
+    color: var(--accent-copper);
+  }
+
+  .detail {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .profiles {
+    display: flex;
+    gap: 8px 28px;
+    flex-wrap: wrap;
+  }
+
+  .profiles a {
+    display: inline-block;
+    padding: 8px 0;
+    color: var(--accent-copper);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-ice);
+    outline-offset: 4px;
+  }
+</style>
