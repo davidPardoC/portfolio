@@ -3,7 +3,7 @@ export const consultingPath = '/consultoria/';
 export const contactEmail = 'pardodavid10@gmail.com';
 
 /** Work WhatsApp in international format, digits only (e.g. "5939XXXXXXXX"). While empty, the page offers email instead. */
-export const whatsappNumber: string = '';
+export const whatsappNumber: string = '593995710255';
 
 const message = 'Hola David, quiero digitalizar un proceso de mi negocio.';
 
