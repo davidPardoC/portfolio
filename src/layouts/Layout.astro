@@ -1,13 +1,18 @@
 ---
 import { personJsonLd } from '../data/person';
 
-const { title = "David Pardo — Senior Software Engineer" } = Astro.props;
+const {
+  title = "David Pardo — Senior Software Engineer",
+  description = "David Pardo — Senior Software Engineer & Tech Lead. Building scalable systems and leading technical teams.",
+  lang = "en",
+  jsonLd = personJsonLd(Astro.site!),
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const jsonLd = JSON.stringify(personJsonLd(Astro.site!)).replace(/</g, '\\u003c');
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,9 +20,9 @@ const jsonLd = JSON.stringify(personJsonLd(Astro.site!)).replace(/</g, '\\u003c'
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <meta name="description" content="David Pardo — Senior Software Engineer & Tech Lead. Building scalable systems and leading technical teams." />
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <script type="application/ld+json" is:inline set:html={jsonLd} />
+    <script type="application/ld+json" is:inline set:html={jsonLdText} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
