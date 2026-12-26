@@ -54,14 +54,6 @@ export const services = [
     examples: ['Agentes de IA', 'WhatsApp automatizado', 'Reportes automáticos'],
     link: { label: 'IA para tu empresa', href: '/consultoria/inteligencia-artificial-para-empresas/' },
   },
-  {
-    title: 'Pedidos, cobros y facturación',
-    audience: 'Restaurantes, delivery, comercios y negocios de servicios',
-    description:
-      'Ordeno el recorrido completo, desde que el cliente compra hasta que cobras y facturas, y conecto las herramientas que hoy usas por separado.',
-    examples: ['Pagos en línea', 'Cobros por WhatsApp', 'Facturación electrónica SRI', 'Fidelización de clientes'],
-    link: { label: 'Cómo elegir un sistema para tu negocio', href: '/guias/sistema-para-mi-negocio/' },
-  },
 ];
 
 interface Case {
@@ -272,7 +264,7 @@ export const consultingJsonLd = (site: URL) => ({
       audience: { '@type': 'BusinessAudience', audienceType: service.audience },
       provider: personRef(site),
       areaServed: { '@type': 'Country', name: 'Ecuador' },
-      url: new URL(service.link.href.startsWith(consultingPath) ? service.link.href : consultingPath, site).href,
+      url: new URL(service.link.href, site).href,
     })),
     faqJsonLd(faqs),
   ],
