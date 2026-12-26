@@ -1,0 +1,103 @@
+---
+import { getServices, servicePath } from '../data/content';
+import { consultingPath } from '../data/consulting';
+
+// Names in English; the pages they open are in Spanish.
+const summaries: Record<string, { title: string; text: string }> = {
+  'fractional-cto': {
+    title: 'Fractional CTO',
+    text: 'Part-time technical leadership: architecture, roadmap, team and hiring.',
+  },
+  'technical-advisor': {
+    title: 'Technical Advisor',
+    text: 'Independent advice on vendors, quotes, software audits and AI strategy.',
+  },
+  'desarrollo-de-software-a-medida': {
+    title: 'MVP & custom software',
+    text: 'From an idea to a first version real customers can use.',
+  },
+  'inteligencia-artificial-para-empresas': {
+    title: 'AI & process automation',
+    text: 'AI in the tools your team already uses, starting with one process.',
+  },
+};
+const items = (await getServices()).map((service) => {
+  const summary = summaries[service.id];
+  if (!summary) throw new Error(`Missing English summary for service "${service.id}"`);
+  return { ...summary, href: servicePath(service.id) };
+});
+---
+
+<section id="consulting" class="consulting">
+  <div class="container">
+    <h2>Consulting for founders and business owners</h2>
+    <p class="lead">I help companies in Ecuador and Latin America build products from scratch and scale the ones they have, with technology and AI. Details are in Spanish.</p>
+    <ul>
+      {items.map((item) => (
+        <li>
+          <h3><a href={item.href} hreflang="es">{item.title}</a></h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="all" href={consultingPath} hreflang="es" lang="es">Ver la consultoría en español</a>
+  </div>
+</section>
+
+<style>
+  .consulting {
+    padding: 96px 0;
+  }
+
+  h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    max-width: 18ch;
+  }
+
+  .lead {
+    max-width: 640px;
+    margin: 16px 0 48px;
+    font-size: 1.0625rem;
+  }
+
+  p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 32px;
+    list-style: none;
+    margin-bottom: 40px;
+  }
+
+  li {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  a {
+    color: var(--accent-copper);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-ice);
+    outline-offset: 4px;
+  }
+</style>

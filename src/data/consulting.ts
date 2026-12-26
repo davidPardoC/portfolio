@@ -1,3 +1,5 @@
+import { faqJsonLd, personRef } from './seo';
+
 export const consultingPath = '/consultoria/';
 
 export const contactEmail = 'pardodavid10@gmail.com';
@@ -5,13 +7,13 @@ export const contactEmail = 'pardodavid10@gmail.com';
 /** Work WhatsApp in international format, digits only (e.g. "5939XXXXXXXX"). While empty, the page offers email instead. */
 export const whatsappNumber: string = '593995710255';
 
-const message = 'Hola David, quiero digitalizar un proceso de mi negocio.';
+const message = 'Hola David, vi tu página y quiero contarte sobre mi proyecto.';
 
 export const contactAction = whatsappNumber
   ? { label: 'Escríbeme por WhatsApp', href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` }
   : {
       label: 'Cuéntame tu caso',
-      href: `mailto:${contactEmail}?subject=${encodeURIComponent('Digitalizar mi negocio')}&body=${encodeURIComponent(message)}`,
+      href: `mailto:${contactEmail}?subject=${encodeURIComponent('Consulta sobre mi proyecto')}&body=${encodeURIComponent(message)}`,
     };
 
 export const bookingAction = {
@@ -21,25 +23,44 @@ export const bookingAction = {
 
 export const services = [
   {
+    title: 'Fractional CTO: dirección técnica a tiempo parcial',
+    audience: 'Startups y empresas con un producto que necesita escalar',
+    description:
+      'Reviso tu arquitectura, detecto lo que se va a romper primero y guío a tu equipo para que entregue más y construya una base que aguante más clientes.',
+    examples: ['Revisión de arquitectura', 'Productividad del equipo', 'Hoja de ruta técnica'],
+    link: { label: 'Cómo trabajo como Fractional CTO', href: '/consultoria/fractional-cto/' },
+  },
+  {
+    title: 'Technical Advisor: asesoría tecnológica',
+    audience: 'Dueños de negocio y fundadores que van a tomar una decisión importante',
+    description:
+      'Te doy una segunda opinión independiente antes de contratar a un proveedor, comprar un sistema o invertir en inteligencia artificial.',
+    examples: ['Revisión de cotizaciones', 'Auditoría de software', 'Estrategia de IA'],
+    link: { label: 'Qué hace un Technical Advisor', href: '/consultoria/technical-advisor/' },
+  },
+  {
+    title: 'Software a medida: crea tu producto desde cero',
+    audience: 'Emprendedores con una idea y empresas con un proceso propio',
+    description:
+      'Convierto la idea en una primera versión que se puede usar y vender, y la hago crecer con lo que aprendemos de los clientes.',
+    examples: ['MVP para startups', 'Aplicaciones web y móviles', 'Sistemas de gestión'],
+    link: { label: 'Cómo creamos tu producto', href: '/consultoria/desarrollo-de-software-a-medida/' },
+  },
+  {
+    title: 'Inteligencia artificial y automatización de procesos',
+    audience: 'Equipos que repiten las mismas tareas cada día',
+    description:
+      'Encuentro las tareas que la IA puede hacer bien y la integro en las herramientas que tu equipo ya usa, con una persona al mando de las decisiones importantes.',
+    examples: ['Agentes de IA', 'WhatsApp automatizado', 'Reportes automáticos'],
+    link: { label: 'IA para tu empresa', href: '/consultoria/inteligencia-artificial-para-empresas/' },
+  },
+  {
     title: 'Pedidos, cobros y facturación',
     audience: 'Restaurantes, delivery, comercios y negocios de servicios',
     description:
       'Ordeno el recorrido completo, desde que el cliente compra hasta que cobras y facturas, y conecto las herramientas que hoy usas por separado.',
     examples: ['Pagos en línea', 'Cobros por WhatsApp', 'Facturación electrónica SRI', 'Fidelización de clientes'],
-  },
-  {
-    title: 'Inteligencia artificial en tus procesos',
-    audience: 'Equipos que repiten las mismas tareas cada día',
-    description:
-      'Encuentro las tareas que la IA puede hacer bien y la integro en las herramientas que tu equipo ya usa, con una persona al mando de las decisiones importantes.',
-    examples: ['Asistentes internos', 'Resúmenes y reportes automáticos', 'Creación y seguimiento de tareas'],
-  },
-  {
-    title: 'Fractional CTO: de MVP a producto que escala',
-    audience: 'Fundadores que necesitan dirección técnica a tiempo parcial',
-    description:
-      'Reviso tu arquitectura, detecto lo que se va a romper primero y guío a tu equipo para que entregue más y construya una base que aguante más clientes.',
-    examples: ['Revisión de arquitectura', 'Productividad del equipo', 'Decisiones técnicas'],
+    link: { label: 'Cómo elegir un sistema para tu negocio', href: '/guias/sistema-para-mi-negocio/' },
   },
 ];
 
@@ -51,6 +72,8 @@ interface Case {
   /** Set when the case has its own page at /casos/<slug>/. */
   page?: {
     slug: string;
+    /** Id of the related service in src/content/servicios. */
+    service: string;
     title: string;
     metaDescription: string;
     intro: string;
@@ -67,6 +90,7 @@ export const cases: Case[] = [
       'Desarrollé toda la plataforma, un software para administrar condominios en Ecuador. Reúne en un solo lugar los cobros por WhatsApp, la facturación electrónica con el SRI y los reportes que el consejo del edificio necesita revisar.',
     page: {
       slug: 'propi',
+      service: 'desarrollo-de-software-a-medida',
       title: 'Cómo digitalizar la administración de un condominio en Ecuador',
       metaDescription:
         'Caso Propi: cómo pasar de planillas y comprobantes sueltos a cobros por WhatsApp, facturación electrónica con el SRI y reportes claros para el consejo.',
@@ -108,6 +132,7 @@ export const cases: Case[] = [
       'Cofundé UPoints y desarrollé casi toda la plataforma de fidelización. Su Autopilot detecta qué clientes dejaron de comprar y prepara mensajes de WhatsApp personalizados para invitarlos a volver.',
     page: {
       slug: 'upoints',
+      service: 'inteligencia-artificial-para-empresas',
       title: 'Cómo recuperar clientes que dejaron de comprar con IA y WhatsApp',
       metaDescription:
         'Caso UPoints: un programa de puntos digital con un Autopilot de IA que detecta a los clientes que dejaron de venir y les escribe por WhatsApp.',
@@ -154,6 +179,7 @@ export const cases: Case[] = [
       'Como Fractional CTO, multipliqué por 9 la productividad del equipo de esta membresía de bienestar. Implementé la pasarela de pago y creé un bot interno que crea tareas, prepara resúmenes y propone cambios de código.',
     page: {
       slug: 'wellnet',
+      service: 'fractional-cto',
       title: 'Cómo multiplicar por 9 la productividad de un equipo de desarrollo',
       metaDescription:
         'Caso Wellnet: como Fractional CTO multipliqué por 9 la productividad del equipo de desarrollo y creé un bot interno que le quita tareas.',
@@ -207,9 +233,14 @@ export const steps = [
 
 export const faqs = [
   {
-    question: '¿Cuánto cuesta digitalizar un proceso?',
+    question: '¿Qué diferencia hay entre un Fractional CTO y un Technical Advisor?',
     answer:
-      'Depende del proceso y de las herramientas que ya tengas. Por eso empezamos con un diagnóstico: al terminar tienes una propuesta con alcance y precio antes de decidir si seguimos.',
+      'El Technical Advisor te aconseja en decisiones puntuales y tú las ejecutas. El Fractional CTO asume la dirección técnica a tiempo parcial y trabaja con tu equipo cada semana.',
+  },
+  {
+    question: '¿Cuánto cuesta trabajar contigo?',
+    answer:
+      'Depende del alcance, del equipo y de las herramientas que ya tengas. Por eso empezamos con un diagnóstico: al terminar tienes una propuesta con alcance y precio antes de decidir si seguimos.',
   },
   {
     question: '¿Tengo que cambiar los sistemas que ya uso?',
@@ -227,34 +258,22 @@ export const faqs = [
   },
   {
     question: '¿Trabajas solo con negocios de Cuenca?',
-    answer: 'No. Vivo en Cuenca, Ecuador, y trabajo a distancia con negocios de otros lugares.',
+    answer: 'No. Vivo en Cuenca, Ecuador, y trabajo a distancia con negocios de Quito, Guayaquil y otros lugares.',
   },
 ];
 
-export const consultingJsonLd = (site: URL) => {
-  const url = new URL(consultingPath, site).href;
-  const person = { '@type': 'Person', '@id': `${site.href}#person`, name: 'David Pardo', url: site.href };
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      ...services.map((service) => ({
-        '@type': 'Service',
-        name: service.title,
-        description: service.description,
-        audience: { '@type': 'BusinessAudience', audienceType: service.audience },
-        provider: person,
-        url,
-      })),
-      {
-        '@type': 'FAQPage',
-        url,
-        inLanguage: 'es',
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-        })),
-      },
-    ],
-  };
-};
+export const consultingJsonLd = (site: URL) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...services.map((service) => ({
+      '@type': 'Service',
+      name: service.title,
+      description: service.description,
+      audience: { '@type': 'BusinessAudience', audienceType: service.audience },
+      provider: personRef(site),
+      areaServed: { '@type': 'Country', name: 'Ecuador' },
+      url: new URL(service.link.href.startsWith(consultingPath) ? service.link.href : consultingPath, site).href,
+    })),
+    faqJsonLd(faqs),
+  ],
+});

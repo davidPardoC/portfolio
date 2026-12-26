@@ -1,0 +1,55 @@
+---
+import Article from '../layouts/Article.astro';
+import { casePath, consultingPath } from '../data/consulting';
+import { getServices, servicePath } from '../data/content';
+import { profileNode } from '../data/person';
+
+const services = await getServices();
+const path = '/sobre-mi/';
+---
+
+<Article
+  type="website"
+  title="David Pardo, Fractional CTO y Technical Advisor en Ecuador"
+  metaTitle="David Pardo | Fractional CTO y Technical Advisor en Ecuador"
+  description="Ingeniero de software de Cuenca, Ecuador. Ex Tech Lead en Rappi, cofundador de UPoints y Fractional CTO. Ayudo a crear y escalar productos con tecnología e IA."
+  intro="Soy David Pardo, ingeniero de software de Cuenca, Ecuador, con más de seis años de experiencia. Ayudo a dueños de negocio y fundadores a crear productos desde cero y a escalar los que ya tienen, con tecnología e inteligencia artificial."
+  crumbs={[
+    { name: 'Consultoría', path: consultingPath },
+    { name: 'Sobre mí', path },
+  ]}
+  nodes={[profileNode(Astro.site!, path)]}
+>
+  <h2>Experiencia</h2>
+  <ul>
+    <li><strong>CookUnity:</strong> ingeniero de software senior desde agosto de 2026. Trabajo en personalización, recomendaciones y confiabilidad de la plataforma.</li>
+    <li><strong>Rappi:</strong> casi cinco años, de octubre de 2021 a agosto de 2026. Entré como ingeniero senior y llegué a Tech Lead del equipo de Compensaciones.</li>
+    <li><strong>UPoints:</strong> cofundador. Desarrollé casi toda la plataforma de fidelización con inteligencia artificial.</li>
+    <li><strong>Wellnet:</strong> Fractional CTO. Multipliqué por 9 la productividad del equipo de desarrollo.</li>
+    <li><strong>Propi:</strong> desarrollé completo este software para administrar condominios en Ecuador.</li>
+  </ul>
+
+  <h2>En qué te puedo ayudar</h2>
+  <ul>
+    {services.map((service) => (
+      <li><a href={servicePath(service.id)}>{service.data.label}</a>: {service.data.description}</li>
+    ))}
+  </ul>
+
+  <h2>Casos que puedes revisar</h2>
+  <ul>
+    <li><a href={casePath('wellnet')}>Wellnet: un equipo de desarrollo 9 veces más productivo</a></li>
+    <li><a href={casePath('upoints')}>UPoints: recuperar clientes con IA y WhatsApp</a></li>
+    <li><a href={casePath('propi')}>Propi: administrar un condominio sin planillas</a></li>
+  </ul>
+
+  <h2>Formación e idiomas</h2>
+  <p>Soy ingeniero en Tecnologías de la Información por la Universidad Técnica Particular de Loja (UTPL). Trabajo en español y en inglés, a distancia, con empresas de Quito, Guayaquil, Cuenca o cualquier otra ciudad.</p>
+
+  <h2>Dónde encontrarme</h2>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/david-pardo-996999153/" rel="me noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/davidPardoC" rel="me noopener">GitHub</a></li>
+    <li><a href="/" hreflang="en">Perfil técnico en inglés</a></li>
+  </ul>
+</Article>

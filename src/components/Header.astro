@@ -4,16 +4,16 @@ const defaultItems = [
   { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#stack" },
   { label: "Projects", href: "#projects" },
-  { label: "Consulting", href: "/consultoria/" },
+  { label: "Consulting", href: "#consulting" },
   { label: "Contact", href: "#contact" },
 ];
 
-const { items: navItems = defaultItems } = Astro.props;
+const { items: navItems = defaultItems, home = '/' } = Astro.props;
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="#" class="logo">
+    <a href={home} class="logo">
       <span class="logo-prompt">&gt;_</span>
       <span class="logo-text">David Pardo</span>
     </a>
