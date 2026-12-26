@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { consultingPath } from '../../data/consulting';
+import { getServices, servicePath } from '../../data/content';
+import { personRef } from '../../data/seo';
+
+export const getStaticPaths = async () =>
+  (await getServices()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const site = Astro.site!;
+const path = servicePath(entry.id);
+
+const service = {
+  '@type': 'Service',
+  name: data.label,
+  serviceType: data.label,
+  description: data.description,
+  url: new URL(path, site).href,
+  provider: personRef(site),
+  areaServed: { '@type': 'Country', name: 'Ecuador' },
+  availableLanguage: ['es', 'en'],
+};
+const others = (await getServices()).filter((other) => other.id !== entry.id);
+---
+
+<Article
+  type="website"
+  title={data.title}
+  metaTitle={data.metaTitle}
+  description={data.description}
+  intro={data.intro}
+  crumbs={[
+    { name: 'Consultoría', path: consultingPath },
+    { name: data.label, path },
+  ]}
+  nodes={[service]}
+  faqs={data.faqs}
+  related={{ title: 'Otros servicios', links: others.map((other) => ({ label: other.data.label, href: servicePath(other.id) })) }}
+>
+  <Content />
+</Article>

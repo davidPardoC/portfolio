@@ -1,0 +1,41 @@
+---
+import Article from '../../layouts/Article.astro';
+import { consultingPath } from '../../data/consulting';
+import { getGuides, guidePath, guidesPath } from '../../data/content';
+
+const guides = await getGuides();
+const site = Astro.site!;
+const description = 'Guías en español para dueños de negocio y fundadores en Ecuador: costos de una app, sistemas para tu negocio, WhatsApp con IA y el rol de un CTO.';
+const collection = {
+  '@type': 'CollectionPage',
+  name: 'Guías de tecnología para negocios',
+  description,
+  inLanguage: 'es',
+  url: new URL(guidesPath, site).href,
+  hasPart: guides.map((guide) => ({
+    '@type': 'Article',
+    headline: guide.data.title,
+    url: new URL(guidePath(guide.id), site).href,
+  })),
+};
+---
+
+<Article
+  type="website"
+  title="Guías de tecnología para dueños de negocio"
+  metaTitle="Guías de tecnología para negocios en Ecuador | David Pardo"
+  description={description}
+  intro="Respuestas claras a las preguntas que más se hacen los dueños de negocio y los fundadores antes de invertir en software o inteligencia artificial."
+  crumbs={[
+    { name: 'Consultoría', path: consultingPath },
+    { name: 'Guías', path: guidesPath },
+  ]}
+  nodes={[collection]}
+>
+  {guides.map((guide) => (
+    <Fragment>
+      <h2><a href={guidePath(guide.id)}>{guide.data.title}</a></h2>
+      <p>{guide.data.description}</p>
+    </Fragment>
+  ))}
+</Article>

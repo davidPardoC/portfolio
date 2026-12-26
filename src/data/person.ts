@@ -18,19 +18,18 @@ const toDates = (role: Role) => {
 };
 
 /** schema.org description of David, built from the same data as the page. */
-export const personJsonLd = (site: URL) => ({
-  '@context': 'https://schema.org',
+export const profileNode = (site: URL, path = '/') => ({
   '@type': 'ProfilePage',
-  url: site.href,
+  url: new URL(path, site).href,
   mainEntity: {
     '@type': 'Person',
     '@id': `${site.href}#person`,
     name: 'David Pardo',
     url: site.href,
     image: new URL('/david-pardo.jpg', site).href,
-    jobTitle: companies[0].roles[0].title,
+    jobTitle: [companies[0].roles[0].title, 'Fractional CTO', 'Technical Advisor'],
     description:
-      'Senior Software Engineer and Tech Lead. Building scalable systems and leading technical teams.',
+      'Senior software engineer, Fractional CTO and technical advisor in Cuenca, Ecuador. Helps founders and business owners build and scale products with technology and AI.',
     homeLocation: {
       '@type': 'Place',
       address: {
@@ -47,7 +46,15 @@ export const personJsonLd = (site: URL) => ({
       'https://www.tiktok.com/@david_ernesto99',
     ],
     knowsLanguage: ['es', 'en'],
-    knowsAbout: stackCategories.flatMap((category) => category.items.map((item) => item.name)),
+    knowsAbout: [
+      'Fractional CTO',
+      'Technical advisory',
+      'Software architecture',
+      'MVP development',
+      'Artificial intelligence for business',
+      'Process automation',
+      ...stackCategories.flatMap((category) => category.items.map((item) => item.name)),
+    ],
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Universidad Técnica Particular de Loja',
@@ -65,3 +72,5 @@ export const personJsonLd = (site: URL) => ({
       ),
   },
 });
+
+export const personJsonLd = (site: URL) => ({ '@context': 'https://schema.org', ...profileNode(site) });

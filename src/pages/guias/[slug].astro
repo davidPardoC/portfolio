@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getGuides, guidePath, guidesPath } from '../../data/content';
+import { personRef } from '../../data/seo';
+
+export const getStaticPaths = async () =>
+  (await getGuides()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const site = Astro.site!;
+const path = guidePath(entry.id);
+
+const article = {
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  inLanguage: 'es',
+  mainEntityOfPage: new URL(path, site).href,
+  image: new URL('/og-es.jpg', site).href,
+  datePublished: data.published.toISOString().slice(0, 10),
+  dateModified: data.updated.toISOString().slice(0, 10),
+  author: personRef(site),
+};
+const others = (await getGuides()).filter((other) => other.id !== entry.id);
+---
+
+<Article
+  title={data.title}
+  metaTitle={data.metaTitle}
+  description={data.description}
+  intro={data.intro}
+  updated={data.updated}
+  crumbs={[
+    { name: 'Guías', path: guidesPath },
+    { name: data.label, path },
+  ]}
+  nodes={[article]}
+  faqs={data.faqs}
+  related={{ title: 'Más guías', links: others.map((other) => ({ label: other.data.label, href: guidePath(other.id) })) }}
+>
+  <Content />
+</Article>

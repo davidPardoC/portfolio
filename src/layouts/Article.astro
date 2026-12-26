@@ -1,0 +1,248 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactActions from '../components/ContactActions.astro';
+import { consultingPath } from '../data/consulting';
+import { breadcrumbJsonLd, faqJsonLd, spanishNav, type Crumb } from '../data/seo';
+
+interface Props {
+  title: string;
+  metaTitle: string;
+  description: string;
+  intro: string;
+  /** Path of the page, ending in the page itself. */
+  crumbs: Crumb[];
+  /** schema.org nodes for this page; breadcrumbs and FAQs are added here. */
+  nodes: object[];
+  type?: 'article' | 'website';
+  updated?: Date;
+  faqs?: { question: string; answer: string }[];
+  related?: { title: string; links: { label: string; href: string }[] };
+  closing?: { title: string; text: string };
+}
+
+const {
+  title,
+  metaTitle,
+  description,
+  intro,
+  crumbs,
+  nodes,
+  type = 'article',
+  updated,
+  faqs = [],
+  related,
+  closing = {
+    title: '¿Hablamos de tu caso?',
+    text: 'Cuéntame en un par de líneas qué quieres construir o mejorar y te digo si puedo ayudarte.',
+  },
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [...nodes, breadcrumbJsonLd(Astro.site!, crumbs), ...(faqs.length ? [faqJsonLd(faqs)] : [])],
+};
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('es-EC', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+---
+
+<Layout lang="es" type={type} title={metaTitle} description={description} jsonLd={jsonLd}>
+  <Header items={spanishNav} home={consultingPath} />
+  <main class="container">
+    <article>
+      <nav aria-label="Ruta">
+        {crumbs.slice(0, -1).map((crumb) => <Fragment><a href={crumb.path}>{crumb.name}</a> / </Fragment>)}
+        {crumbs[crumbs.length - 1].name}
+      </nav>
+      <h1>{title}</h1>
+      <p class="intro">{intro}</p>
+      {updated && (
+        <p class="byline">
+          Por <a href="/sobre-mi/" rel="author">David Pardo</a>. Actualizado el <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time>.
+        </p>
+      )}
+
+      <div class="body"><slot /></div>
+
+      {faqs.length > 0 && (
+        <section class="body">
+          <h2>Preguntas frecuentes</h2>
+          {faqs.map((faq) => (
+            <Fragment>
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </Fragment>
+          ))}
+        </section>
+      )}
+
+      {related && related.links.length > 0 && (
+        <section class="body">
+          <h2>{related.title}</h2>
+          <ul>{related.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+        </section>
+      )}
+
+      <aside>
+        <div class="author">
+          <img src="/david-pardo.jpg" alt="" width="64" height="64" loading="lazy" />
+          <p><strong>David Pardo</strong><br />Fractional CTO y Technical Advisor</p>
+        </div>
+        <h2>{closing.title}</h2>
+        <p>{closing.text}</p>
+        <ContactActions />
+      </aside>
+    </article>
+  </main>
+  <Footer meta="Fractional CTO y Technical Advisor. Cuenca, Ecuador" rights="Todos los derechos reservados." />
+</Layout>
+
+<style>
+  article {
+    max-width: 720px;
+    padding: 136px 0 96px;
+  }
+
+  nav {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    margin-bottom: 24px;
+  }
+
+  h1, h2, .body :global(h2), .body :global(h3) {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.125rem, 5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2, .body :global(h2) {
+    font-size: 1.625rem;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .body :global(h2) {
+    margin-top: 56px;
+  }
+
+  .body :global(h3) {
+    color: var(--text-primary);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 32px 0 8px;
+  }
+
+  p, .body :global(p), .body :global(li) {
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .body :global(p + p), .body :global(ul + p), .body :global(ol + p), .body :global(ul), .body :global(ol) {
+    margin-top: 16px;
+  }
+
+  .body :global(ul), .body :global(ol) {
+    padding-left: 22px;
+  }
+
+  .body :global(li + li) {
+    margin-top: 8px;
+  }
+
+  .body :global(li::marker) {
+    color: var(--accent-copper);
+  }
+
+  .body :global(strong) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .body :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 24px 0;
+  }
+
+  .body :global(th), .body :global(td) {
+    min-width: 110px;
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .body :global(th), .body :global(td:first-child) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .intro {
+    color: var(--text-primary);
+    font-size: 1.1875rem;
+    margin-top: 24px;
+  }
+
+  .byline {
+    font-size: 0.9375rem;
+    margin-top: 16px;
+  }
+
+  nav a, .byline a, .body :global(a) {
+    color: var(--accent-copper);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  aside {
+    margin-top: 64px;
+    padding: 32px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+  }
+
+  aside > p {
+    margin-bottom: 24px;
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .author img {
+    border-radius: 50%;
+  }
+
+  .author p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .author strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  a:focus-visible, .body :global(a:focus-visible) {
+    outline: 2px solid var(--accent-ice);
+    outline-offset: 4px;
+  }
+</style>

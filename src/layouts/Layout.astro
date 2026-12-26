@@ -2,8 +2,8 @@
 import { personJsonLd } from '../data/person';
 
 const {
-  title = "David Pardo — Senior Software Engineer",
-  description = "David Pardo — Senior Software Engineer & Tech Lead. Building scalable systems and leading technical teams.",
+  title = "David Pardo | Senior Software Engineer & Fractional CTO",
+  description = "Senior software engineer, Fractional CTO and technical advisor in Cuenca, Ecuador. Ex Rappi Tech Lead. I build and scale products with technology and AI.",
   lang = "en",
   jsonLd = personJsonLd(Astro.site!),
   type = "website",
@@ -38,6 +38,7 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
         <meta property="og:image" content={image} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={lang === 'es' ? 'David Pardo, Fractional CTO y Technical Advisor' : 'David Pardo, Senior Software Engineer'} />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" is:inline set:html={jsonLdText} />
       </Fragment>
